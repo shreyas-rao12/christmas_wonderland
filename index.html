@@ -1,0 +1,3072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas Wonderland</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:title" content="Christmas Wonderland" />
+  <meta property="og:description" content="A cozy corner of winter magic, warm lights, and our 2026 story made just for you." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts with graceful system serif/sans fallbacks for offline viewing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =====================================================================
+       VISUAL THEME TOKENS — Midnight Evergreen, Candlelit Gold & Parchment
+       ===================================================================== */
+    :root {
+      --bg-deep: #0a1f1b;
+      --bg-mid: #0f2d26;
+      --bg-soft: #143830;
+      --gold: #e8c07d;
+      --gold-deep: #d4a054;
+      --gold-bright: #f5d89b;
+      --gold-border: rgba(232, 192, 125, 0.30);
+      --cranberry: #9c2c3c;
+      --cranberry-deep: #7b1e2d;
+      --parchment: #f7efe0;
+      --parchment-edge: #efe2c8;
+      --ink: #2c221b;
+      --ink-muted: #6a5646;
+      --text-light: #fbf6ec;
+      --text-muted: #c9d6d0;
+      --glass: rgba(15, 45, 38, 0.70);
+      --glass-strong: rgba(10, 31, 27, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      color: var(--text-light);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(232, 192, 125, 0.12) 0%, transparent 45%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 44%, var(--bg-soft) 78%, var(--bg-deep) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.65;
+      position: relative;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      letter-spacing: 0.01em;
+    }
+
+    .script-accent {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      color: var(--gold-bright);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold-bright);
+      outline-offset: 3px;
+    }
+
+    /* Full-viewport interactive snowfall, sparkle & wish lantern canvas */
+    #wonderland-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Warm golden ambient vignette when the scented candle is lit */
+    #candle-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.95s ease;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(245, 216, 155, 0.22) 0%, rgba(212, 160, 84, 0.11) 42%, rgba(10, 31, 27, 0.45) 100%);
+    }
+
+    body.candle-lit #candle-vignette {
+      opacity: 1;
+      animation: ambientBreath 4.8s ease-in-out infinite;
+    }
+
+    @keyframes ambientBreath {
+      0%, 100% { opacity: 0.86; }
+      50% { opacity: 1; }
+    }
+
+    /* Delicate twinkling fairy-lights garland draped across the top edge */
+    .garland {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 44px;
+      z-index: 20;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 8px;
+    }
+
+    .garland-wire {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 28px;
+    }
+
+    .bulb-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: var(--drop, 9px);
+    }
+
+    .bulb-cap {
+      width: 5px;
+      height: 5px;
+      background: #1d2e27;
+      border-radius: 2px 2px 0 0;
+    }
+
+    .bulb {
+      width: 7px;
+      height: 11px;
+      border-radius: 50% 50% 46% 46%;
+      background: var(--bulb-color);
+      box-shadow: 0 0 9px 2px var(--bulb-glow), 0 0 18px 4px var(--bulb-glow);
+      animation: twinkleBulb var(--dur, 2.8s) ease-in-out infinite var(--delay, 0s);
+    }
+
+    @keyframes twinkleBulb {
+      0%, 100% { opacity: 0.5; transform: scale(0.94); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    /* Sticky floating top navigation pill */
+    .top-nav-shell {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 6px;
+      border-radius: 999px;
+      background: rgba(10, 31, 27, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(232, 192, 125, 0.36);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.44);
+      max-width: calc(100vw - 24px);
+    }
+
+    .nav-pill-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .nav-pill-btn:hover {
+      color: var(--parchment);
+    }
+
+    .nav-pill-btn.active {
+      background: linear-gradient(135deg, rgba(245, 216, 155, 0.24), rgba(212, 160, 84, 0.14));
+      color: var(--gold-bright);
+      box-shadow: inset 0 0 0 1px rgba(245, 216, 155, 0.44);
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 18px;
+      background: rgba(232, 192, 125, 0.26);
+      margin: 0 2px;
+      flex-shrink: 0;
+    }
+
+    .music-pill-btn {
+      appearance: none;
+      border: 1px solid rgba(232, 192, 125, 0.34);
+      background: rgba(20, 56, 48, 0.78);
+      color: var(--gold-bright);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .music-pill-btn.playing {
+      background: var(--cranberry);
+      border-color: var(--gold-bright);
+      color: var(--parchment);
+    }
+
+    /* Reading Progress Bar (visible on 2026 Recap page) */
+    .reading-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 45;
+      background: transparent;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    body.page-recap .reading-progress-track {
+      opacity: 1;
+    }
+
+    .reading-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright), var(--cranberry));
+      box-shadow: 0 0 8px rgba(245, 216, 155, 0.65);
+    }
+
+    /* Page View Containers */
+    .page-view {
+      display: none;
+      position: relative;
+      z-index: 5;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 86px 18px 32px;
+      animation: pageFadeIn 0.45s ease;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Shared Section & Glass Card Styles */
+    .section {
+      margin-top: 76px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2.1rem, 5vw, 3rem);
+      color: var(--parchment);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--gold-border);
+      border-radius: 24px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 11px 22px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      border: none;
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold-deep) 100%);
+      color: #1c1610;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(232, 192, 125, 0.28);
+    }
+
+    .btn-gold:hover {
+      box-shadow: 0 12px 28px rgba(232, 192, 125, 0.42);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(232, 192, 125, 0.44);
+      background: rgba(15, 45, 38, 0.58);
+      color: var(--parchment);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold-bright);
+      background: rgba(232, 192, 125, 0.14);
+    }
+
+    .btn-sm {
+      padding: 7px 14px;
+      font-size: 0.78rem;
+    }
+
+    /* Photo Slot & Graceful Fallback Placeholder Card */
+    .photo-slot {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 26%, rgba(232, 192, 125, 0.17), transparent 62%),
+        linear-gradient(160deg, #143830 0%, #0a1f1b 100%);
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .photo-slot[data-recap-idx] {
+      cursor: pointer;
+    }
+
+    .photo-slot img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.55s ease, opacity 0.35s ease;
+    }
+
+    .photo-slot.is-missing img {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .photo-placeholder {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      color: var(--parchment);
+      border: 1px dashed rgba(232, 192, 125, 0.42);
+      margin: 7px;
+      border-radius: inherit;
+    }
+
+    .photo-slot:not(.is-missing) .photo-placeholder {
+      display: none;
+    }
+
+    .ph-icon {
+      width: 30px;
+      height: 30px;
+      color: var(--gold);
+      margin-bottom: 6px;
+      opacity: 0.92;
+    }
+
+    .ph-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: var(--gold-bright);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .ph-badge {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.65rem;
+      background: rgba(232, 192, 125, 0.14);
+      border: 1px solid rgba(232, 192, 125, 0.34);
+      color: var(--parchment);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ph-tip {
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* =====================================================================
+       PAGE 1: WONDERLAND (#home)
+       ===================================================================== */
+    .hero {
+      min-height: calc(100vh - 110px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 10px 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.65rem, 7.6vw, 4.7rem);
+      font-weight: 700;
+      line-height: 1.04;
+      color: var(--parchment);
+      text-shadow: 0 0 26px rgba(232, 192, 125, 0.32), 0 4px 16px rgba(0, 0, 0, 0.45);
+      margin-bottom: 12px;
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: clamp(0.98rem, 2.2vw, 1.14rem);
+      max-width: 540px;
+      margin: 0 auto 26px;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Interactive Shakeable Snow Globe */
+    .globe-section-card {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 36px 24px 32px;
+      text-align: center;
+    }
+
+    .globe-stage {
+      position: relative;
+      width: 260px;
+      margin: 8px auto 22px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .globe-stage.shaking {
+      animation: globeShake 0.72s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes globeShake {
+      0%, 100% { transform: rotate(0deg); }
+      15% { transform: rotate(-7deg) translateX(-4px); }
+      30% { transform: rotate(6deg) translateX(4px); }
+      45% { transform: rotate(-5deg) translateX(-3px); }
+      60% { transform: rotate(4deg) translateX(3px); }
+      75% { transform: rotate(-2deg); }
+    }
+
+    .globe-dome {
+      position: relative;
+      width: 248px;
+      height: 248px;
+      margin: 0 auto;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid rgba(247, 239, 224, 0.54);
+      box-shadow:
+        inset 0 18px 34px rgba(255, 255, 255, 0.22),
+        inset 0 -22px 30px rgba(10, 31, 27, 0.70),
+        0 0 32px rgba(232, 192, 125, 0.18),
+        0 16px 36px rgba(0, 0, 0, 0.45);
+      background: var(--bg-mid);
+    }
+
+    .globe-dome .photo-slot {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+    }
+
+    .globe-snow-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .globe-gloss {
+      position: absolute;
+      top: 14px;
+      left: 34px;
+      width: 68px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0));
+      transform: rotate(26deg);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .globe-snow-drift {
+      position: absolute;
+      bottom: -8px;
+      left: -6%;
+      width: 112%;
+      height: 40px;
+      background: radial-gradient(ellipse at 50% 60%, #fcf8f0 0%, #dce7e2 100%);
+      border-radius: 50% 50% 0 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .globe-base {
+      width: 196px;
+      height: 46px;
+      margin: -14px auto 0;
+      position: relative;
+      z-index: 6;
+      background: linear-gradient(180deg, #5e3824 0%, #3d2113 65%, #24130a 100%);
+      border-radius: 10px 10px 18px 18px;
+      border-top: 2px solid #8a5b3c;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .globe-plaque {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
+      color: #24190e;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      padding: 2px 14px;
+      border-radius: 4px;
+    }
+
+    /* Cozy Evening Table (Ambient Candle + Butter-Cookie Tin + Hot Chocolate Mug) */
+    .cozy-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 860px) {
+      .cozy-grid {
+        grid-template-columns: 0.9fr 1fr 1.15fr;
+      }
+    }
+
+    .cozy-card {
+      padding: 26px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cozy-card h3 {
+      font-size: 1.8rem;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+
+    .cozy-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .cozy-stage {
+      width: 100%;
+      min-height: 196px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .cozy-note {
+      margin-top: 12px;
+      font-size: 0.86rem;
+      color: var(--parchment);
+      background: rgba(232, 192, 125, 0.10);
+      border: 1px solid rgba(232, 192, 125, 0.25);
+      border-radius: 14px;
+      padding: 10px 14px;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    /* Candle flame */
+    .c-flame, .c-halo {
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    .lit .c-flame {
+      opacity: 1;
+      transform-origin: 100px 68px;
+      animation: flameDance 1.05s ease-in-out infinite alternate;
+    }
+    .lit .c-halo { opacity: 1; }
+    @keyframes flameDance {
+      0% { transform: scale(0.96, 1) rotate(-2deg); }
+      100% { transform: scale(1.05, 1.07) rotate(2deg); }
+    }
+
+    /* Cookie tin animation */
+    .lid-group {
+      transform-origin: 28px 94px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+    .tin-opened .lid-group {
+      transform: translateY(-54px) rotate(-18deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .cookie-item {
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.25s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .cookie-item:hover { transform: scale(1.12); }
+    .cookie-item.eaten { opacity: 0.18; transform: scale(0.75); }
+
+    /* Hot Chocolate interactive toppings & steam */
+    .cocoa-steam {
+      opacity: 0.55;
+      animation: cocoaSteamRise 3.1s ease-in-out infinite;
+    }
+    .cocoa-steam:nth-child(2) { animation-delay: 0.9s; }
+    .cocoa-steam:nth-child(3) { animation-delay: 1.8s; }
+    @keyframes cocoaSteamRise {
+      0% { opacity: 0; transform: translateY(6px); }
+      40% { opacity: 0.72; }
+      100% { opacity: 0; transform: translateY(-18px); }
+    }
+
+    .cocoa-stirring .cocoa-swirl {
+      animation: swirlSpin 0.9s ease-in-out;
+      transform-origin: 98px 92px;
+    }
+    @keyframes swirlSpin {
+      0% { transform: rotate(0deg); }
+      50% { transform: rotate(180deg) scale(0.95); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .marshmallow-bob {
+      animation: mmBob 2.6s ease-in-out infinite alternate;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    @keyframes mmBob {
+      from { transform: translateY(0px) rotate(-2deg); }
+      to { transform: translateY(-2.5px) rotate(2deg); }
+    }
+
+    .cozy-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    .chip-btn {
+      appearance: none;
+      border: 1px solid rgba(232, 192, 125, 0.34);
+      background: rgba(10, 31, 27, 0.65);
+      color: var(--parchment);
+      font-family: inherit;
+      font-size: 0.75rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .chip-btn:hover {
+      background: rgba(232, 192, 125, 0.16);
+      border-color: var(--gold-bright);
+    }
+
+    .chip-btn.active {
+      background: var(--cranberry);
+      border-color: var(--gold-bright);
+      color: #fff9eb;
+    }
+
+    /* Interactive Ornament Tree */
+    .tree-card {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 28px 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 640px) {
+      .tree-card {
+        grid-template-columns: 240px 1fr;
+      }
+    }
+
+    .tree-star {
+      cursor: pointer;
+      transition: filter 0.3s ease, transform 0.3s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .tree-star.star-lit {
+      filter: drop-shadow(0 0 12px rgba(245, 216, 155, 1)) drop-shadow(0 0 24px rgba(232, 192, 125, 0.85));
+      transform: scale(1.18);
+    }
+
+    .tree-ornament {
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .tree-ornament:hover,
+    .tree-ornament.lit-orn {
+      transform: scale(1.22);
+      filter: drop-shadow(0 0 8px rgba(245, 216, 155, 0.92));
+    }
+
+    .ornament-note-box {
+      background: var(--parchment);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 22px 20px;
+      border: 1px solid #d7be92;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+    }
+
+    .ornament-note-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cranberry);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .ornament-note-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.5rem;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    /* Wax-Sealed Keepsake Letter & Mini-Notes */
+    .letter-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 780px) {
+      .letter-layout {
+        grid-template-columns: 1.25fr 0.75fr;
+      }
+    }
+
+    .envelope-shell {
+      background: linear-gradient(155deg, var(--parchment) 0%, var(--parchment-edge) 100%);
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 34px 26px 28px;
+      border: 1px solid #d2b483;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.44);
+      position: relative;
+      text-align: center;
+    }
+
+    .seal-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 2px solid rgba(245, 216, 155, 0.55);
+      background: radial-gradient(circle at 32% 30%, #c84252 0%, var(--cranberry) 68%, var(--cranberry-deep) 100%);
+      color: #fde8bc;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(72, 16, 24, 0.48);
+      margin-bottom: 12px;
+      transition: transform 0.25s ease;
+    }
+
+    .seal-btn:hover { transform: scale(1.06); }
+
+    .letter-body {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.75s ease, opacity 0.6s ease;
+      text-align: left;
+    }
+
+    .envelope-shell.unsealed .letter-body {
+      max-height: 520px;
+      opacity: 1;
+      margin-top: 12px;
+    }
+
+    .envelope-shell.unsealed .seal-prompt {
+      display: none;
+    }
+
+    .letter-body p {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.25rem;
+      line-height: 1.65;
+      color: #34271d;
+      margin-bottom: 12px;
+    }
+
+    .letter-sig {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.32rem;
+      color: var(--cranberry);
+      margin-top: 6px;
+    }
+
+    .keepsake-frame-wrap {
+      position: relative;
+      max-width: 280px;
+      margin: 0 auto;
+      transform: rotate(3deg);
+      transition: transform 0.3s ease;
+    }
+
+    .keepsake-frame-wrap:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    .gold-paperclip {
+      position: absolute;
+      top: -18px;
+      left: 24px;
+      width: 26px;
+      height: 52px;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .keepsake-card {
+      background: var(--parchment);
+      padding: 12px 12px 16px;
+      border-radius: 8px;
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.45);
+      border: 1px solid #dcc39a;
+    }
+
+    .keepsake-card .photo-slot {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 4px;
+    }
+
+    .keepsake-caption {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--ink);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .mini-notes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      max-width: 920px;
+      margin: 26px auto 0;
+    }
+
+    @media (min-width: 680px) {
+      .mini-notes-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .mini-note-card {
+      background: rgba(247, 239, 224, 0.94);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid #d5ba8c;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s ease;
+    }
+
+    .mini-note-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .mini-seal-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--cranberry);
+      color: #fde8bc;
+      font-size: 0.72rem;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      margin-bottom: 6px;
+    }
+
+    .mini-note-content {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .mini-note-card.revealed .mini-note-content {
+      color: var(--ink);
+      font-style: italic;
+    }
+
+    /* Teaser Card to 2026 Recap (on #home) */
+    .recap-invite-card {
+      padding: 40px 26px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+      background:
+        radial-gradient(circle at 80% 30%, rgba(232, 192, 125, 0.14), transparent 55%),
+        linear-gradient(135deg, rgba(15, 45, 38, 0.88), rgba(10, 31, 27, 0.92));
+    }
+
+    @media (min-width: 780px) {
+      .recap-invite-card {
+        grid-template-columns: 1.15fr 0.85fr;
+        padding: 48px 42px;
+      }
+    }
+
+    .mini-fan {
+      position: relative;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mini-polaroid {
+      position: absolute;
+      width: 146px;
+      background: var(--parchment);
+      padding: 7px 7px 20px;
+      border-radius: 5px;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.48);
+      transition: transform 0.35s ease;
+    }
+
+    .mini-polaroid .photo-slot {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 2px;
+    }
+
+    .mini-polaroid .photo-placeholder { padding: 6px; margin: 4px; }
+    .mini-polaroid .ph-icon { width: 18px; height: 18px; margin-bottom: 3px; }
+    .mini-polaroid .ph-title { font-size: 0.72rem; }
+    .mini-polaroid .ph-badge, .mini-polaroid .ph-tip { display: none; }
+
+    .mini-polaroid.p1 { transform: rotate(-12deg) translateX(-62px) translateY(8px); z-index: 1; }
+    .mini-polaroid.p2 { transform: rotate(2deg) translateY(-6px); z-index: 3; }
+    .mini-polaroid.p3 { transform: rotate(13deg) translateX(62px) translateY(10px); z-index: 2; }
+
+    .recap-invite-card:hover .mini-polaroid.p1 { transform: rotate(-16deg) translateX(-76px) translateY(6px); }
+    .recap-invite-card:hover .mini-polaroid.p3 { transform: rotate(17deg) translateX(76px) translateY(8px); }
+
+    /* Wish Lanterns */
+    .wish-card {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .wish-presets {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 14px;
+    }
+
+    .wish-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .wish-form { flex-direction: row; }
+    }
+
+    .wish-input {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 192, 125, 0.36);
+      background: rgba(10, 31, 27, 0.76);
+      color: var(--parchment);
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 12px 18px;
+      outline: none;
+    }
+
+    .wish-input::placeholder { color: rgba(201, 214, 208, 0.62); }
+    .wish-input:focus { border-color: var(--gold-bright); }
+
+    .wish-status {
+      font-size: 0.86rem;
+      color: var(--gold-bright);
+      min-height: 20px;
+      margin-top: 10px;
+    }
+
+    .wish-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .wish-chip {
+      background: rgba(232, 192, 125, 0.12);
+      border: 1px solid rgba(232, 192, 125, 0.28);
+      color: var(--parchment);
+      font-size: 0.8rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* =====================================================================
+       PAGE 2: 2026 RECAP (#recap-2026)
+       ===================================================================== */
+    .recap-hero {
+      text-align: center;
+      padding: 28px 12px 24px;
+    }
+
+    .recap-hero h1 {
+      font-size: clamp(2.8rem, 8vw, 5rem);
+      font-weight: 700;
+      line-height: 1.02;
+      color: var(--parchment);
+      text-shadow: 0 0 28px rgba(232, 192, 125, 0.28);
+      margin-bottom: 12px;
+    }
+
+    .recap-hero p {
+      color: var(--text-muted);
+      font-size: clamp(1rem, 2.2vw, 1.15rem);
+      max-width: 580px;
+      margin: 0 auto 24px;
+      font-weight: 300;
+    }
+
+    .chapter-jump-strip {
+      position: sticky;
+      top: 66px;
+      z-index: 30;
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 6px;
+      padding: 8px 12px;
+      margin: 0 auto 44px;
+      width: fit-content;
+      max-width: 100%;
+      background: rgba(10, 31, 27, 0.84);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(232, 192, 125, 0.26);
+      border-radius: 999px;
+      scrollbar-width: none;
+    }
+    .chapter-jump-strip::-webkit-scrollbar { display: none; }
+
+    .jump-chip {
+      flex-shrink: 0;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .jump-chip:hover {
+      background: rgba(232, 192, 125, 0.16);
+      color: var(--gold-bright);
+    }
+
+    /* Snapshot Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 64px;
+    }
+
+    @media (min-width: 760px) {
+      .stats-grid { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    }
+
+    .stat-card {
+      padding: 22px 16px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.1rem, 5vw, 2.75rem);
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--parchment);
+      margin-bottom: 2px;
+    }
+
+    .stat-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* Vertical Scroll-Triggered Polaroid Timeline */
+    .timeline-wrap {
+      position: relative;
+      padding: 12px 0 36px;
+    }
+
+    .timeline-wrap::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 20px;
+      width: 2px;
+      background: repeating-linear-gradient(
+        180deg,
+        rgba(232, 192, 125, 0.55) 0px,
+        rgba(232, 192, 125, 0.55) 7px,
+        transparent 7px,
+        transparent 14px
+      );
+    }
+
+    @media (min-width: 820px) {
+      .timeline-wrap::before {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 52px;
+      margin-bottom: 58px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .timeline-item.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .timeline-node {
+      position: absolute;
+      left: 11px;
+      top: 24px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--bg-deep);
+      border: 2px solid var(--gold-bright);
+      box-shadow: 0 0 12px rgba(245, 216, 155, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+    }
+
+    .timeline-node::after {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--gold-bright);
+      transform: rotate(45deg);
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (min-width: 820px) {
+      .timeline-item {
+        padding-left: 0;
+        margin-bottom: 76px;
+      }
+      .timeline-node {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .timeline-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+      }
+      .timeline-item.flip .tl-photo-col { order: 2; }
+      .timeline-item.flip .tl-story-col { order: 1; text-align: right; }
+      .timeline-item.flip .tl-story-meta { justify-content: flex-end; }
+    }
+
+    .tl-polaroid {
+      position: relative;
+      z-index: 1;
+      max-width: 360px;
+      margin: 0 auto;
+      background: var(--parchment);
+      color: var(--ink);
+      padding: 12px 12px 18px;
+      border-radius: 6px;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.48);
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform 0.35s ease;
+    }
+
+    .tl-polaroid:hover {
+      transform: rotate(0deg) scale(1.02);
+      z-index: 6;
+    }
+
+    /* Paired Polaroids for 2-photo chapters */
+    .tl-polaroid-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      max-width: 450px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    .tl-polaroid-pair .tl-polaroid {
+      max-width: none;
+      width: 100%;
+      min-width: 0;
+      padding: 8px 8px 14px;
+    }
+
+    .tl-polaroid-pair .tl-polaroid:nth-child(2) {
+      margin-top: 20px;
+    }
+
+    .tl-polaroid-pair .photo-slot {
+      aspect-ratio: 1 / 1;
+    }
+
+    .tl-polaroid-pair .tl-tape {
+      width: 48px;
+      height: 16px;
+      top: -9px;
+    }
+
+    .tl-polaroid-pair .tl-pol-stamp {
+      font-size: 0.88rem;
+      margin-top: 8px;
+      line-height: 1.2;
+    }
+
+    .tl-polaroid-pair .photo-placeholder {
+      padding: 8px 6px;
+      margin: 4px;
+    }
+
+    .tl-polaroid-pair .ph-icon {
+      width: 20px;
+      height: 20px;
+      margin-bottom: 4px;
+    }
+
+    .tl-polaroid-pair .ph-title {
+      font-size: 0.84rem;
+      margin-bottom: 3px;
+    }
+
+    .tl-polaroid-pair .ph-badge {
+      font-size: 0.56rem;
+      padding: 1px 6px;
+    }
+
+    .tl-polaroid-pair .ph-tip {
+      display: none;
+    }
+
+    .tl-tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 72px;
+      height: 22px;
+      background: rgba(245, 216, 155, 0.42);
+      border: 1px solid rgba(232, 192, 125, 0.35);
+      border-radius: 2px;
+      z-index: 5;
+      backdrop-filter: blur(2px);
+    }
+
+    .tl-polaroid .photo-slot {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 3px;
+    }
+
+    .tl-pol-stamp {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .tl-story-col { padding: 6px 4px; }
+
+    .tl-story-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tl-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(232, 192, 125, 0.14);
+      border: 1px solid rgba(232, 192, 125, 0.32);
+      color: var(--gold-bright);
+    }
+
+    .tl-story-col h3 {
+      font-size: clamp(1.9rem, 4vw, 2.45rem);
+      color: var(--parchment);
+      margin-bottom: 8px;
+      line-height: 1.1;
+    }
+
+    .tl-caption {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 14px;
+    }
+
+    .tl-note-toggle {
+      appearance: none;
+      border: 1px solid rgba(232, 192, 125, 0.36);
+      background: rgba(15, 45, 38, 0.68);
+      color: var(--gold-bright);
+      font-family: inherit;
+      font-size: 0.78rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .tl-note-drawer {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.35s ease, margin 0.35s ease;
+    }
+
+    .tl-note-drawer.open {
+      max-height: 180px;
+      opacity: 1;
+      margin-top: 12px;
+    }
+
+    .tl-note-inner {
+      background: rgba(247, 239, 224, 0.08);
+      border-left: 2px solid var(--gold);
+      padding: 12px 14px;
+      border-radius: 0 12px 12px 0;
+      color: var(--parchment);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.18rem;
+      text-align: left;
+    }
+
+    /* 2026 Favorites Grid */
+    .fav-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 680px) {
+      .fav-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 960px) {
+      .fav-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .fav-card {
+      padding: 22px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .fav-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: rgba(232, 192, 125, 0.14);
+      border: 1px solid rgba(232, 192, 125, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .fav-cat {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+
+    .fav-card h4 {
+      font-size: 1.42rem;
+      color: var(--parchment);
+      margin-bottom: 4px;
+      line-height: 1.15;
+    }
+
+    .fav-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Closing "Onto 2027" Card */
+    .closing-2027 {
+      max-width: 720px;
+      margin: 72px auto 0;
+      padding: 44px 26px;
+      text-align: center;
+    }
+
+    /* Shared Minimal Footer */
+    .site-footer {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      padding: 56px 18px 42px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-link {
+      background: none;
+      border: none;
+      color: var(--gold-bright);
+      font-family: inherit;
+      font-size: 0.84rem;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    /* Recap Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      background: rgba(5, 14, 11, 0.90);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-inner {
+      max-width: 520px;
+      width: 100%;
+      background: var(--parchment);
+      color: var(--ink);
+      padding: 14px 14px 20px;
+      border-radius: 14px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .lightbox-media {
+      width: 100%;
+      max-height: 60vh;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .lightbox-placeholder {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 55vh;
+      border-radius: 8px;
+      background: linear-gradient(160deg, #143830 0%, #0a1f1b 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--parchment);
+      border: 1px dashed rgba(232, 192, 125, 0.45);
+      padding: 20px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: var(--cranberry);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+      gap: 10px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="page-home">
+  <!-- Ambient Candle Glow Overlay -->
+  <div id="candle-vignette" aria-hidden="true"></div>
+
+  <!-- Reading Progress Bar (visible on #recap-2026) -->
+  <div class="reading-progress-track" aria-hidden="true">
+    <div class="reading-progress-fill" id="reading-progress-fill"></div>
+  </div>
+
+  <!-- Full-viewport Snow, Sparkles & Wish Lantern Canvas -->
+  <canvas id="wonderland-canvas" aria-hidden="true"></canvas>
+
+  <!-- Twinkling Fairy-Light Garland -->
+  <div class="garland" id="fairy-garland" aria-hidden="true">
+    <svg class="garland-wire" viewBox="0 0 1200 28" preserveAspectRatio="none">
+      <path d="M0,4 Q150,24 300,6 T600,6 T900,6 T1200,6" fill="none" stroke="rgba(45,68,58,0.85)" stroke-width="2" />
+    </svg>
+  </div>
+
+  <!-- Sticky Top Navigation Pill -->
+  <nav class="top-nav-shell" aria-label="Primary navigation">
+    <button type="button" class="nav-pill-btn active" id="nav-home" data-route="home">Wonderland</button>
+    <button type="button" class="nav-pill-btn" id="nav-recap" data-route="recap-2026">2026 Recap</button>
+    <span class="nav-divider" aria-hidden="true"></span>
+    <button type="button" class="music-pill-btn" id="music-btn" aria-pressed="false">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+      <span id="music-label">Music Box</span>
+    </button>
+  </nav>
+
+  <!-- =====================================================================
+       PAGE 1: WONDERLAND (#home)
+       ===================================================================== -->
+  <main class="page-view active" id="page-home">
+    <!-- 1. Hero Section -->
+    <section class="hero" id="top">
+      <p class="script-accent" style="font-size: 1.12rem; margin-bottom: 10px;">Warm lights, winter magic, and favorite moments</p>
+      <h1>Christmas Wonderland</h1>
+      <p class="hero-sub">
+        A quiet, candlelit corner of winter magic made just for you, filled with cozy treats, twinkling lights, and our 2026 story.
+      </p>
+    </section>
+
+    <!-- 2. Interactive Shakeable Snow Globe -->
+    <section class="section" id="snow-globe">
+      <div class="glass-card globe-section-card">
+        <span class="section-kicker">Winter Keepsake</span>
+        <h2 class="serif" style="font-size: clamp(2rem, 5vw, 2.7rem); color: var(--parchment); margin-bottom: 6px;">
+          Shake the Snow Globe
+        </h2>
+        <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 18px;">
+          Click the snow globe or tap the button below to swirl winter snow around your portrait.
+        </p>
+
+        <div class="globe-stage" id="globe-stage" role="button" tabindex="0" aria-label="Shake the snow globe">
+          <div class="globe-dome">
+            <div class="photo-slot is-missing" data-slot="globe" id="slot-globe"></div>
+            <canvas class="globe-snow-canvas" id="globe-canvas" width="248" height="248"></canvas>
+            <div class="globe-snow-drift" aria-hidden="true"></div>
+            <div class="globe-gloss" aria-hidden="true"></div>
+          </div>
+          <div class="globe-base">
+            <span class="globe-plaque">Payel • 2026</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-gold" id="shake-globe-btn">Shake Globe</button>
+      </div>
+    </section>
+
+    <!-- 3. Cozy Evening Table (Ambient Candle + Butter-Cookie Tin + Hot Chocolate Mug) -->
+    <section class="section" id="cozy-table">
+      <div class="section-header">
+        <span class="section-kicker">Cozy Evening Table</span>
+        <h2>Candlelight, Cookies &amp; Hot Chocolate</h2>
+        <p>Light the pine-and-amber candle, grab a crisp butter star from the tin, and craft your perfect mug of hot chocolate.</p>
+      </div>
+
+      <div class="cozy-grid">
+        <!-- Ambient Flickering Candle -->
+        <article class="glass-card cozy-card" id="candle-card">
+          <div>
+            <h3>Ambient Candle</h3>
+            <p class="cozy-hint">Tap the candle to toggle the warm glow</p>
+          </div>
+          <div class="cozy-stage" id="candle-btn" role="button" tabindex="0" aria-label="Toggle ambient candle">
+            <svg width="160" height="175" viewBox="0 0 200 205" aria-hidden="true">
+              <defs>
+                <radialGradient id="cHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#f5d89b" stop-opacity="0.75" />
+                  <stop offset="100%" stop-color="#d4a054" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle class="c-halo" cx="100" cy="58" r="64" fill="url(#cHalo)" />
+              <line x1="100" y1="88" x2="100" y2="70" stroke="#2c241d" stroke-width="2.5" stroke-linecap="round" />
+              <g class="c-flame">
+                <path d="M100 30 C114 52 114 68 100 72 C86 68 86 52 100 30 Z" fill="#ffb83e" />
+                <path d="M100 42 C106 55 106 66 100 69 C94 66 94 55 100 42 Z" fill="#fff4c2" />
+              </g>
+              <rect x="60" y="92" width="80" height="82" rx="12" fill="rgba(247,239,224,0.22)" stroke="rgba(232,192,125,0.55)" stroke-width="1.5" />
+              <rect x="64" y="102" width="72" height="66" rx="8" fill="#efe2c8" opacity="0.94" />
+              <rect x="74" y="124" width="52" height="24" rx="4" fill="#f7efe0" />
+              <text x="100" y="140" text-anchor="middle" font-family="Georgia, serif" font-size="8.5" fill="#5d4228" letter-spacing="1.2">PINE &amp; AMBER</text>
+            </svg>
+          </div>
+          <div class="cozy-note" id="candle-status-text">
+            Tap to bathe the room in soft candlelit amber glow.
+          </div>
+        </article>
+
+        <!-- Butter-Cookie Tin -->
+        <article class="glass-card cozy-card" id="tin-card">
+          <div>
+            <h3>Butter-Cookie Tin</h3>
+            <p class="cozy-hint">Open the lid, tap cookies, or refill</p>
+          </div>
+          <div class="cozy-stage" id="tin-stage">
+            <svg width="205" height="186" viewBox="0 0 220 195" aria-label="Interactive butter cookie tin">
+              <ellipse cx="110" cy="164" rx="70" ry="14" fill="rgba(0,0,0,0.34)" />
+              <rect x="44" y="102" width="132" height="58" rx="14" fill="#9c2c3c" stroke="#e8c07d" stroke-width="1.6" />
+              <ellipse cx="110" cy="102" rx="66" ry="20" fill="#7b1e2d" stroke="#e8c07d" stroke-width="1.5" />
+
+              <!-- Clickable golden butter cookies -->
+              <g class="cookie-item" data-cookie="0">
+                <polygon points="82,84 88,96 101,96 90,104 94,116 82,109 70,116 74,104 63,96 76,96" fill="#f5cf7f" stroke="#be8b2f" stroke-width="1.2" />
+              </g>
+              <g class="cookie-item" data-cookie="1">
+                <polygon points="136,80 141,90 152,90 143,97 146,107 136,101 126,107 129,97 120,90 131,90" fill="#f9e1a3" stroke="#be8b2f" stroke-width="1.2" />
+              </g>
+              <g class="cookie-item" data-cookie="2">
+                <circle cx="110" cy="106" r="14" fill="#ebc066" stroke="#b9852c" stroke-width="1.2" />
+                <circle cx="110" cy="106" r="4" fill="#9c6a1f" opacity="0.45" />
+              </g>
+
+              <!-- Removable Lid -->
+              <g class="lid-group" id="tin-lid-click">
+                <rect x="42" y="88" width="136" height="17" rx="5" fill="#9c2c3c" stroke="#f5d89b" stroke-width="1.5" />
+                <ellipse cx="110" cy="88" rx="68" ry="20" fill="#b43b4d" stroke="#f5d89b" stroke-width="1.8" />
+                <text x="110" y="92" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#f7efe0" letter-spacing="1.6">BUTTER STARS</text>
+              </g>
+            </svg>
+          </div>
+          <div class="cozy-controls">
+            <button type="button" class="chip-btn" id="refill-cookies-btn">Refill Tin</button>
+          </div>
+          <div class="cozy-note" id="cookie-note">
+            Tap the crimson lid to reveal crisp, golden butter stars.
+          </div>
+        </article>
+
+        <!-- Interactive Ceramic Hot Chocolate Mug -->
+        <article class="glass-card cozy-card" id="cocoa-card">
+          <div>
+            <h3>Hot Chocolate Mug</h3>
+            <p class="cozy-hint">Add toppings &amp; give it a gentle stir</p>
+          </div>
+          <div class="cozy-stage" id="cocoa-stage">
+            <svg width="210" height="190" viewBox="0 0 210 198" id="cocoa-svg" aria-label="Interactive hot chocolate mug">
+              <!-- Rising curling steam ribbons -->
+              <path class="cocoa-steam" d="M74 68 C67 52 80 42 73 24" fill="none" stroke="rgba(247,239,224,0.75)" stroke-width="2.6" stroke-linecap="round" />
+              <path class="cocoa-steam" d="M98 62 C91 44 105 36 98 16" fill="none" stroke="rgba(247,239,224,0.85)" stroke-width="2.8" stroke-linecap="round" />
+              <path class="cocoa-steam" d="M122 68 C116 54 128 45 121 28" fill="none" stroke="rgba(247,239,224,0.7)" stroke-width="2.4" stroke-linecap="round" />
+
+              <!-- Mug Handle -->
+              <path d="M148 102 C178 102 178 148 148 148" fill="none" stroke="#f5d89b" stroke-width="9" stroke-linecap="round" />
+              <path d="M148 102 C174 102 174 148 148 148" fill="none" stroke="#9c2c3c" stroke-width="4" stroke-linecap="round" />
+
+              <!-- Mug Shadow -->
+              <ellipse cx="98" cy="178" rx="58" ry="11" fill="rgba(0,0,0,0.36)" />
+
+              <!-- Ceramic Holiday Mug Body -->
+              <rect x="46" y="90" width="104" height="84" rx="18" fill="#9c2c3c" stroke="#f5d89b" stroke-width="2" />
+              <path d="M58 108 L58 156" stroke="rgba(255,255,255,0.22)" stroke-width="6" stroke-linecap="round" />
+              <text x="98" y="142" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#f5d89b" opacity="0.9">❄  ✦  ❄</text>
+
+              <!-- Gold Rim & Velvety Hot Chocolate -->
+              <ellipse cx="98" cy="92" rx="52" ry="15" fill="#f5d89b" />
+              <ellipse cx="98" cy="92" rx="46" ry="11.5" fill="#4b2919" />
+              <g class="cocoa-swirl">
+                <path d="M68 92 Q98 84 128 92" fill="none" stroke="#6d3d25" stroke-width="2.5" stroke-linecap="round" opacity="0.72" />
+                <path d="M78 96 Q98 101 118 96" fill="none" stroke="#6d3d25" stroke-width="2" stroke-linecap="round" opacity="0.62" />
+              </g>
+
+              <!-- Optional Whipped Cream Cap -->
+              <g id="layer-cream" style="display: none;">
+                <ellipse cx="98" cy="87" rx="34" ry="11" fill="#fffaf0" />
+                <ellipse cx="98" cy="80" rx="24" ry="9" fill="#fdf5e6" />
+                <ellipse cx="98" cy="73" rx="14" ry="7" fill="#fffaf0" />
+                <path d="M98 62 Q103 68 98 73" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round" />
+              </g>
+
+              <!-- Optional Floating Marshmallows -->
+              <g id="layer-marshmallows" style="display: none;">
+                <rect class="marshmallow-bob" x="68" y="82" width="13" height="10" rx="3" fill="#fff8ea" stroke="#d8b07a" stroke-width="1" />
+                <rect class="marshmallow-bob" x="92" y="84" width="13" height="10" rx="3" fill="#fff8ea" stroke="#d8b07a" stroke-width="1" style="animation-delay:0.4s" />
+                <rect class="marshmallow-bob" x="115" y="81" width="13" height="10" rx="3" fill="#fff8ea" stroke="#d8b07a" stroke-width="1" style="animation-delay:0.8s" />
+              </g>
+
+              <!-- Optional Cinnamon & Cocoa Dusting -->
+              <g id="layer-cinnamon" style="display: none;">
+                <rect x="122" y="52" width="8" height="44" rx="3" transform="rotate(24 126 74)" fill="#7d4320" stroke="#4f260e" stroke-width="1" />
+                <circle cx="84" cy="88" r="1.4" fill="#3a1e10" opacity="0.82" />
+                <circle cx="96" cy="82" r="1.3" fill="#3a1e10" opacity="0.82" />
+                <circle cx="108" cy="87" r="1.5" fill="#3a1e10" opacity="0.82" />
+                <circle cx="90" cy="91" r="1.2" fill="#3a1e10" opacity="0.72" />
+              </g>
+            </svg>
+          </div>
+          <div class="cozy-controls">
+            <button type="button" class="chip-btn" id="btn-mm">+ Marshmallows</button>
+            <button type="button" class="chip-btn" id="btn-cream">+ Whipped Cream</button>
+            <button type="button" class="chip-btn" id="btn-cinnamon">+ Cinnamon &amp; Cocoa</button>
+            <button type="button" class="chip-btn" id="btn-stir">Stir</button>
+            <button type="button" class="chip-btn" id="btn-cocoa-reset">Reset</button>
+          </div>
+          <div class="cozy-note" id="cocoa-note">
+            Velvety dark hot chocolate, perfect paired with a warm butter star.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Ornament Tree -->
+    <section class="section" id="ornament-tree">
+      <div class="section-header">
+        <span class="section-kicker">Tree of Cheers</span>
+        <h2>Interactive Ornament Tree</h2>
+        <p>Tap any glowing ornament to reveal a holiday wish, or light the golden star topper.</p>
+      </div>
+
+      <div class="glass-card tree-card">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+          <svg width="220" height="245" viewBox="0 0 220 245" aria-label="Interactive Christmas tree">
+            <ellipse cx="110" cy="230" rx="52" ry="8" fill="rgba(0,0,0,0.35)" />
+            <rect x="96" y="194" width="28" height="36" rx="4" fill="#5c3822" />
+            <polygon points="110,98 34,200 186,200" fill="#144535" />
+            <polygon points="110,62 46,154 174,154" fill="#1b5944" />
+            <polygon points="110,28 62,108 158,108" fill="#236e54" />
+            <path d="M72 96 Q110 112 148 96" fill="none" stroke="rgba(245,216,155,0.58)" stroke-width="2" />
+            <path d="M58 140 Q110 158 162 140" fill="none" stroke="rgba(245,216,155,0.58)" stroke-width="2" />
+            <path d="M46 184 Q110 204 174 184" fill="none" stroke="rgba(245,216,155,0.58)" stroke-width="2" />
+            <polygon class="tree-star" id="tree-star" points="110,8 115,21 129,21 118,29 122,42 110,34 98,42 102,29 91,21 105,21" fill="#f5d89b" stroke="#fff6db" stroke-width="1" />
+            <circle class="tree-ornament" data-orn="0" cx="110" cy="70" r="8.5" fill="#e8c07d" stroke="#fff7e2" stroke-width="1.5" />
+            <circle class="tree-ornament" data-orn="1" cx="84" cy="116" r="8.5" fill="#9c2c3c" stroke="#f5d89b" stroke-width="1.5" />
+            <circle class="tree-ornament" data-orn="2" cx="136" cy="120" r="8.5" fill="#f7efe0" stroke="#e8c07d" stroke-width="1.5" />
+            <circle class="tree-ornament" data-orn="3" cx="68" cy="166" r="9.5" fill="#e8c07d" stroke="#fff7e2" stroke-width="1.5" />
+            <circle class="tree-ornament" data-orn="4" cx="110" cy="158" r="9.5" fill="#9c2c3c" stroke="#f5d89b" stroke-width="1.5" />
+            <circle class="tree-ornament" data-orn="5" cx="152" cy="168" r="9" fill="#f7efe0" stroke="#e8c07d" stroke-width="1.5" />
+            <circle class="tree-ornament" data-orn="6" cx="86" cy="186" r="8" fill="#f5d89b" stroke="#7b1e2d" stroke-width="1.4" />
+            <circle class="tree-ornament" data-orn="7" cx="134" cy="186" r="8" fill="#7b1e2d" stroke="#f5d89b" stroke-width="1.4" />
+          </svg>
+          <button type="button" class="btn btn-outline btn-sm" id="light-star-btn">Light the Star Topper</button>
+        </div>
+
+        <div class="ornament-note-box">
+          <div class="ornament-note-kicker" id="orn-kicker">Pick an ornament</div>
+          <p class="ornament-note-text" id="orn-text">
+            Each glowing bauble holds a quiet holiday wish or little compliment just for you.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Wax-Sealed Keepsake Letter & Mini-Notes -->
+    <section class="section" id="keepsake-letter">
+      <div class="section-header">
+        <span class="section-kicker">A Personal Note</span>
+        <h2>Wax-Sealed Keepsake Letter</h2>
+        <p>Tap the cranberry wax seal to unfold your Christmas letter, then open the mini-notes below.</p>
+      </div>
+
+      <div class="letter-layout">
+        <div class="envelope-shell" id="envelope-shell">
+          <button type="button" class="seal-btn" id="wax-seal-btn" aria-label="Break wax seal and open letter">P</button>
+          <div class="seal-prompt">
+            <h3 class="serif" style="font-size: 1.9rem; color: var(--ink);">For Payel</h3>
+            <p style="font-size: 0.85rem; color: var(--ink-muted);">Tap the wax seal to open your letter</p>
+          </div>
+
+          <div class="letter-body">
+            <p>Dear Payel,</p>
+            <p>
+              Merry Christmas! I wanted to make a quiet little corner of winter magic that feels warm, calm, and completely yours,somewhere you can revisit whenever you want a soft glow and a smile.
+            </p>
+            <p>
+              Thank you for the effortless warmth, the road-trip laughs, and the way you make ordinary evenings feel like the best part of the week. Wishing you cozy mugs, golden light, and everything beautiful in 2027.
+            </p>
+            <div class="letter-sig">Always cheering for you - Shreyas</div>
+          </div>
+        </div>
+
+        <div class="keepsake-frame-wrap">
+          <svg class="gold-paperclip" viewBox="0 0 28 56" fill="none" aria-hidden="true">
+            <path d="M9 18 V41 A5 5 0 0 0 19 41 V11 A7 7 0 0 0 5 11 V43 A9 9 0 0 0 23 43 V16" stroke="#e8c07d" stroke-width="3" stroke-linecap="round" />
+          </svg>
+          <div class="keepsake-card">
+            <div class="photo-slot is-missing" data-slot="letter" id="slot-letter"></div>
+            <div class="keepsake-caption">Where it all started</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Small Wax-Sealed Mini-Notes -->
+      <div class="mini-notes-grid">
+        <div class="mini-note-card" data-mini-note="You have a gift for turning ordinary days into favorite memories.">
+          <span class="mini-seal-dot">I</span>
+          <div style="font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cranberry);">Mini Note</div>
+          <div class="mini-note-content">Tap to break seal</div>
+        </div>
+        <div class="mini-note-card" data-mini-note="Here is to slower mornings, warm hot chocolate, and peaceful evenings.">
+          <span class="mini-seal-dot">II</span>
+          <div style="font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cranberry);">Mini Note</div>
+          <div class="mini-note-content">Tap to break seal</div>
+        </div>
+        <div class="mini-note-card" data-mini-note="Always proud of you, always cheering for every dream ahead.">
+          <span class="mini-seal-dot">III</span>
+          <div style="font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cranberry);">Mini Note</div>
+          <div class="mini-note-content">Tap to break seal</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Teaser Card to 2026 Recap -->
+    <section class="section" id="recap-invite">
+      <div class="glass-card recap-invite-card">
+        <div>
+          <span class="section-kicker">Dedicated Story Page</span>
+          <h2 class="serif" style="font-size: clamp(2.2rem, 5vw, 3.1rem); color: var(--parchment); margin-bottom: 10px;">
+            Our 2026 Recap
+          </h2>
+          <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 22px; max-width: 460px;">
+            Every mile, laugh, and quiet frame laid out in a scrollable story.
+          </p>
+          <button type="button" class="btn btn-gold" data-go="recap-2026">Read Our 2026 Recap →</button>
+        </div>
+
+        <div class="mini-fan" aria-hidden="true">
+          <div class="mini-polaroid p1"><div class="photo-slot is-missing" data-slot="recap02a"></div></div>
+          <div class="mini-polaroid p2"><div class="photo-slot is-missing" data-slot="recap06a"></div></div>
+          <div class="mini-polaroid p3"><div class="photo-slot is-missing" data-slot="recap10a"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Wish Lanterns -->
+    <section class="section" id="wish-lanterns">
+      <div class="glass-card wish-card">
+        <span class="section-kicker">Starry Sky</span>
+        <h2 class="serif" style="font-size: clamp(2rem, 5vw, 2.7rem); color: var(--parchment);">
+          Wish Lanterns for 2027
+        </h2>
+        <p style="color: var(--text-muted); font-size: 0.94rem; margin-top: 6px;">
+          Type a wish or tap a preset below to release a glowing golden lantern into the night sky.
+        </p>
+
+        <div class="wish-presets">
+          <button type="button" class="chip-btn" data-preset-wish="More cozy road trips">More cozy road trips</button>
+          <button type="button" class="chip-btn" data-preset-wish="Quiet mornings & good coffee">Quiet mornings &amp; good coffee</button>
+          <button type="button" class="chip-btn" data-preset-wish="Health, peace & laughter">Health, peace &amp; laughter</button>
+        </div>
+
+        <form class="wish-form" id="wish-form">
+          <input type="text" class="wish-input" id="wish-input" maxlength="80" placeholder="Write a wish for 2027..." aria-label="Write a wish for 2027" />
+          <button type="submit" class="btn btn-gold">Release Lantern</button>
+        </form>
+
+        <div class="wish-status" id="wish-status" aria-live="polite"></div>
+        <div class="wish-chips" id="wish-chips"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       PAGE 2: 2026 RECAP (#recap-2026)
+       ===================================================================== -->
+  <main class="page-view" id="page-recap">
+    <section class="recap-hero">
+      <h1>Our 2026 Recap</h1>
+      <p>From early lunches and hillside drives to beach sunsets, painting afternoons, and one unforgettable bad pose.</p>
+    </section>
+
+    <div class="chapter-jump-strip" id="chapter-jump-strip" aria-label="Jump to chapter"></div>
+
+    <!-- Snapshot Stats Strip -->
+    <section class="stats-grid" id="recap-stats-grid"></section>
+
+    <!-- Scroll-Triggered Polaroid Timeline -->
+    <section class="timeline-wrap" id="recap-timeline"></section>
+
+    <!-- 2026 Favorites Grid -->
+    <section class="section" id="recap-highlights">
+      <div class="section-header">
+        <span class="section-kicker">Keepsake List</span>
+        <h2>2026 Favorites</h2>
+        <p>A handful of little highlights that made this year feel unmistakably ours.</p>
+      </div>
+      <div class="fav-grid" id="recap-favorites-grid"></div>
+    </section>
+
+    <!-- Closing "Onto 2027" Card -->
+    <section class="glass-card closing-2027">
+      <span class="section-kicker">Next Chapter</span>
+      <h2 class="serif" style="font-size: clamp(2.2rem, 5vw, 3rem); color: var(--parchment); margin-bottom: 10px;">
+        Onto 2027
+      </h2>
+      <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto 24px;">
+        Here is to new roads, softer mornings, louder laughs, and many more frames worth pinning on this line.
+      </p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-outline" data-go="home">← Back to Wonderland</button>
+        <button type="button" class="btn btn-gold" id="recap-to-lanterns-btn">Launch a Wish Lantern ✨</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Minimal Shared Footer -->
+  <footer class="site-footer">
+    <div>Made with warmth for Payel</div>
+    <button type="button" class="footer-link" id="footer-switch-btn">Visit 2026 Recap →</button>
+  </footer>
+
+  <!-- Recap Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-cap">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lb-close" aria-label="Close">×</button>
+      <div id="lb-media-wrap"></div>
+      <div id="lb-meta" style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cranberry); margin-top: 12px; font-weight: 600;"></div>
+      <div class="serif" id="lb-cap" style="font-size: 1.55rem; font-weight: 700; color: var(--ink); line-height: 1.2;"></div>
+      <p id="lb-sub" style="font-size: 0.86rem; color: var(--ink-muted); margin-top: 4px;"></p>
+      <div class="lightbox-nav">
+        <button type="button" class="btn btn-outline btn-sm" id="lb-prev" style="color: var(--ink); border-color: rgba(44,34,27,0.3);">← Prev</button>
+        <button type="button" class="btn btn-outline btn-sm" id="lb-next" style="color: var(--ink); border-color: rgba(44,34,27,0.3);">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. PHOTO_CONFIG — Place your image files inside an "images/" folder
+    //    next to index.html and match these exact filenames (case-sensitive on
+    //    GitHub Pages). Update any filename/extension (.jpg, .jpeg, .png, .webp)
+    //    here if yours differ.
+    // =========================================================================
+    const PHOTO_CONFIG = {
+      globe:    { src: "images/payel-hero.jpg",   alt: "Payel in snow globe",         label: "Snow Globe Photo",     hint: "Portrait photo for the globe" },
+      letter:   { src: "images/payel-letter.jpg", alt: "Keepsake memory",             label: "Letter Keepsake",      hint: "Landscape (4:3) or square photo" },
+      recap01:  { src: "images/recap-01.jpg",     alt: "Lunch at Gladia",             label: "Lunch at Gladia",      hint: "Landscape (4:3 or 3:2)" },
+      recap02a: { src: "images/recap-02a.jpg",    alt: "Baking cupcakes on Valentine's", label: "Baking Cupcakes",   hint: "Square or portrait photo" },
+      recap02b: { src: "images/recap-02b.jpg",    alt: "Valentine's massage",         label: "Relaxing Massage",     hint: "Square or portrait photo" },
+      recap03:  { src: "images/recap-03.jpg",     alt: "Bengali New Year celebration", label: "Bengali New Year",    hint: "Landscape (4:3 or 3:2)" },
+      recap04a: { src: "images/recap-04a.jpg",    alt: "Drive to Nandi Hills",        label: "Nandi Hills Drive",    hint: "Square or portrait photo" },
+      recap04b: { src: "images/recap-04b.jpg",    alt: "Petting zoo visit",           label: "Petting Zoo",          hint: "Square or portrait photo" },
+      recap05:  { src: "images/recap-05.jpg",     alt: "Dinner at Legends Microbrewery", label: "Legends Microbrewery", hint: "Landscape (4:3 or 3:2)" },
+      recap06a: { src: "images/recap-06a.jpg",    alt: "Gokarna trip frame 1",        label: "Gokarna · Frame 1",    hint: "Square or portrait photo" },
+      recap06b: { src: "images/recap-06b.jpg",    alt: "Gokarna trip frame 2",        label: "Gokarna · Frame 2",    hint: "Square or portrait photo" },
+      recap07:  { src: "images/recap-07.jpg",     alt: "Cubbon Park painting date",   label: "Cubbon Park Painting", hint: "Landscape (4:3 or 3:2)" },
+      recap08:  { src: "images/recap-08.jpg",     alt: "Shopping at H&M",             label: "Shopping at H&M",      hint: "Landscape (4:3 or 3:2)" },
+      recap09a: { src: "images/recap-09a.jpg",    alt: "Sunset walk at the park",     label: "Sunset Walk",          hint: "Square or portrait photo" },
+      recap09b: { src: "images/recap-09b.jpg",    alt: "Dinner and the bad pose",     label: "The Bad Pose",         hint: "Square or portrait photo" },
+      recap10a: { src: "images/recap-10a.jpg",    alt: "Vagamon trip frame 1",        label: "Vagamon · Frame 1",    hint: "Square or portrait photo" },
+      recap10b: { src: "images/recap-10b.jpg",    alt: "Vagamon trip frame 2",        label: "Vagamon · Frame 2",    hint: "Square or portrait photo" },
+      recap11:  { src: "images/recap-11.jpg",     alt: "Abhishek Upmanyu stand-up",   label: "Abhishek Upmanyu",     hint: "Landscape (4:3 or 3:2)" },
+      recap12:  { src: "images/recap-12.jpg",     alt: "October movie date",          label: "Guess the Movie!",     hint: "Landscape (4:3 or 3:2)" },
+      recap13:  { src: "images/recap-13.jpg",     alt: "October lunch drive",         label: "Lunch Drive",          hint: "Landscape (4:3 or 3:2)" }
+    };
+
+    // 2. RECAP_2026 — Chronological 2026 timeline chapters (13 chapters, 18 photos total)
+    const RECAP_2026 = [
+      {
+        id: 'ch-01',
+        chapter: '01',
+        jumpLabel: 'Feb 8',
+        season: 'Winter',
+        dateLabel: 'Feb 8, 2026',
+        title: 'Lunch at Gladia',
+        locationTag: 'Pre-Valentine’s',
+        caption: 'An unhurried lunch at Gladia; a warm, easy little prelude before Valentine’s Week even began.',
+        note: 'Setting the tone for 2026: good food, unhurried conversations, and zero rush.',
+        photos: [
+          { key: 'recap01', stamp: 'Feb 8, 2026 • Gladia' }
+        ],
+        tilt: '-2.2deg'
+      },
+      {
+        id: 'ch-02',
+        chapter: '02',
+        jumpLabel: 'Feb 14',
+        season: 'Valentine’s',
+        dateLabel: 'Feb 14, 2026',
+        title: 'Cupcakes & Calm',
+        locationTag: 'Valentine’s Day',
+        caption: 'Skipping the noisy crowds for the best kind of Valentine’s Day: baking cupcakes together and unwinding with a relaxing massage.',
+        note: 'Sweet kitchen chaos followed by pure relaxation. Honestly, tough to beat that combo.',
+        photos: [
+          { key: 'recap02a', stamp: 'Baking Cupcakes', tilt: '-3deg' },
+          { key: 'recap02b', stamp: 'Massage Time',    tilt: '2.8deg' }
+        ],
+        tilt: '2deg'
+      },
+      {
+        id: 'ch-03',
+        chapter: '03',
+        jumpLabel: 'Apr 15',
+        season: 'Spring',
+        dateLabel: 'Apr 15, 2026',
+        title: 'Bengali New Year',
+        locationTag: 'Pohela Boishakh',
+        caption: 'Celebrating Shubho Noboborsho: warm traditions, festive smiles, and welcoming a brand-new year together.',
+        note: 'A bright spring celebration full of warmth, color, and good vibes.',
+        photos: [
+          { key: 'recap03', stamp: 'Apr 15, 2026 • Pohela Boishakh' }
+        ],
+        tilt: '-1.8deg'
+      },
+      {
+        id: 'ch-04',
+        chapter: '04',
+        jumpLabel: 'May 16',
+        season: 'Road Trip',
+        dateLabel: 'May 16, 2026',
+        title: 'Nandi Hills & Petting Zoo',
+        locationTag: 'With Your Cousin',
+        caption: 'A full-day drive with your cousin; scenic stretches up to Nandi Hills followed by making adorable furry friends at the petting zoo.',
+        note: 'Two mini adventures squeezed into one really good Saturday out of the city.',
+        photos: [
+          { key: 'recap04a', stamp: 'Nandi Hills Drive', tilt: '-2.6deg' },
+          { key: 'recap04b', stamp: 'Petting Zoo',       tilt: '3deg' }
+        ],
+        tilt: '2.1deg'
+      },
+      {
+        id: 'ch-05',
+        chapter: '05',
+        jumpLabel: 'May 26',
+        season: 'Evening Out',
+        dateLabel: 'May 26, 2026',
+        title: 'Legends Microbrewery',
+        locationTag: 'Dinner Date',
+        caption: 'Wrapping up May with a relaxed dinner date at Legends Microbrewery; good food, warm lights, and easy company.',
+        note: 'Proof that even an ordinary weeknight turns memorable with the right dinner spot.',
+        photos: [
+          { key: 'recap05', stamp: 'May 26, 2026 • Legends Microbrewery' }
+        ],
+        tilt: '-2deg'
+      },
+      {
+        id: 'ch-06',
+        chapter: '06',
+        jumpLabel: 'Jun 23',
+        season: 'Coastal Escape',
+        dateLabel: 'Jun 23, 2026',
+        title: 'Trip to Gokarna',
+        locationTag: 'Beach Days',
+        caption: 'Trading city noise for salty air, slow strolls by the water, and coastal calm on our trip to Gokarna.',
+        note: 'No rushed checklist; just ocean breeze, quiet corners, and two frames worth keeping.',
+        photos: [
+          { key: 'recap06a', stamp: 'Gokarna · I',  tilt: '-2.8deg' },
+          { key: 'recap06b', stamp: 'Gokarna · II', tilt: '2.6deg' }
+        ],
+        tilt: '1.9deg'
+      },
+      {
+        id: 'ch-07',
+        chapter: '07',
+        jumpLabel: 'Jul 25',
+        season: 'Monsoon',
+        dateLabel: 'Jul 25, 2026',
+        title: 'Cubbon Park Painting Date',
+        locationTag: 'Cubbon Park',
+        caption: 'Brushes, little canvases, and soft greenery at Cubbon Park; easily one of the calmest, sweetest afternoons of 2026.',
+        note: 'Less about making gallery art, more about laughing over every brushstroke.',
+        photos: [
+          { key: 'recap07', stamp: 'Jul 25, 2026 • Cubbon Park' }
+        ],
+        tilt: '-2.1deg'
+      },
+      {
+        id: 'ch-08',
+        chapter: '08',
+        jumpLabel: 'Aug 30',
+        season: 'Late Monsoon',
+        dateLabel: 'Aug 30, 2026',
+        title: 'Shopping at H&M',
+        locationTag: 'With Your Friend',
+        caption: 'Racks of outfits, mirror checks, and a fun H&M shopping run alongside your friend.',
+        note: 'Somehow good company turns browsing every single aisle twice into the best afternoon.',
+        photos: [
+          { key: 'recap08', stamp: 'Aug 30, 2026 • H&M' }
+        ],
+        tilt: '2.2deg'
+      },
+      {
+        id: 'ch-09',
+        chapter: '09',
+        jumpLabel: 'Sep 16',
+        season: 'Golden Hour',
+        dateLabel: 'Sep 16, 2026',
+        title: 'Sunset Walk & Dinner',
+        locationTag: 'With Your Friend',
+        caption: 'A golden sunset walk through the park followed by dinner with your friend; plus one gloriously bad pose that earned a permanent spot here.',
+        note: 'Honestly, that bad pose might be the funniest frame of the whole year. Zero retakes allowed.',
+        photos: [
+          { key: 'recap09a', stamp: 'Sunset Walk',   tilt: '-3deg' },
+          { key: 'recap09b', stamp: 'The Bad Pose!', tilt: '2.8deg' }
+        ],
+        tilt: '-1.9deg'
+      },
+      {
+        id: 'ch-10',
+        chapter: '10',
+        jumpLabel: 'Sep 17',
+        season: 'Hill Station',
+        dateLabel: 'Sep 17, 2026',
+        title: 'Trip to Vagamon',
+        locationTag: 'Misty Hills',
+        caption: 'The very next day; straight off into the misty green hills and winding roads of Vagamon.',
+        note: 'Cool mountain breeze, endless green views, and the kind of calm you wish you could bottle up.',
+        photos: [
+          { key: 'recap10a', stamp: 'Vagamon · I',  tilt: '-2.6deg' },
+          { key: 'recap10b', stamp: 'Vagamon · II', tilt: '2.9deg' }
+        ],
+        tilt: '2deg'
+      },
+      {
+        id: 'ch-11',
+        chapter: '11',
+        jumpLabel: 'Sep 27',
+        season: 'Stand-Up',
+        dateLabel: 'Sep 27, 2026',
+        title: 'Abhishek Upmanyu Live',
+        locationTag: 'Comedy Night',
+        caption: 'Capping off a packed September with non-stop laughs at Abhishek Upmanyu’s stand-up show.',
+        note: 'Cheeks hurting from laughing—the best possible way to close out the month.',
+        photos: [
+          { key: 'recap11', stamp: 'Sep 27, 2026 • Stand-Up Night' }
+        ],
+        tilt: '-2.1deg'
+      },
+      {
+        id: 'ch-12',
+        chapter: '12',
+        jumpLabel: 'Oct 3',
+        season: 'Pop Quiz',
+        dateLabel: 'Oct 3, 2026',
+        title: 'Guess the Movie!',
+        locationTag: 'Movie Date',
+        caption: 'A cozy October movie date, with one small catch: I’m not naming the film here. Do you remember which movie we watched?',
+        note: 'Memory test! Send me your guess for what we watched that day; no peeking at your gallery first.',
+        photos: [
+          { key: 'recap12', stamp: 'Oct 3, 2026 • Guess the Movie?' }
+        ],
+        tilt: '2.2deg'
+      },
+      {
+        id: 'ch-13',
+        chapter: '13',
+        jumpLabel: 'Oct 31',
+        season: 'Road Drive',
+        dateLabel: 'Oct 31, 2026',
+        title: 'Lunch Drive',
+        locationTag: 'Afternoon Drive',
+        caption: 'Wrapping up October the way we do best; windows down, good playlist on, and an unhurried lunch drive together.',
+        note: 'No special occasion required, just an open road, good lunch, and favorite company.',
+        photos: [
+          { key: 'recap13', stamp: 'Oct 31, 2026 • Lunch Drive' }
+        ],
+        tilt: '-1.7deg'
+      }
+    ];
+
+    // 3. RECAP_2026_STATS — Highlight stats strip matching the 2026 timeline
+    const RECAP_2026_STATS = [
+      { value: '13', label: 'Chapters',    hint: '' },
+      { value: '18', label: 'Polaroids',   hint: '' },
+      { value: '02', label: 'Getaways',    hint: 'Gokarna & Vagamon' },
+      { value: '∞',  label: 'Good Laughs', hint: '' }
+    ];
+
+    // 4. RECAP_2026_FAVORITES — Highlights from 2026
+    const RECAP_2026_FAVORITES = [
+      { icon: '🧁', category: 'Sweetest Day',     title: 'Valentine’s Day',       detail: 'Baking cupcakes together and unwinding with a relaxing massage.' },
+      { icon: '🌊', category: 'Two Escapes',      title: 'Gokarna & Vagamon',     detail: 'Coastal calm in June and misty green hills in September.' },
+      { icon: '🎨', category: 'Softest Date',     title: 'Cubbon Park Painting',  detail: 'Brushes, park breeze, and a canvas full of smiles.' },
+      { icon: '🎤', category: 'Loudest Night',    title: 'Abhishek Upmanyu',      detail: 'Non-stop stand-up laughs to close out September.' },
+      { icon: '📸', category: 'Best Candid',      title: 'The Bad Pose Frame',    detail: 'September 16’s proof that unscripted photos win every time.' },
+      { icon: '🎬', category: 'Pop Quiz',         title: 'October Movie Date',    detail: 'Scroll to Chapter 12 and send me your guess for the movie.' }
+    ];
+
+    (function () {
+      'use strict';
+
+      const CAMERA_SVG =
+        '<svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>' +
+        '<circle cx="12" cy="13" r="3"></circle>' +
+        '</svg>';
+
+      /* -----------------------------------------
+         1. Hash-Based Router (#home / #recap-2026)
+         ----------------------------------------- */
+      const pageHome = document.getElementById('page-home');
+      const pageRecap = document.getElementById('page-recap');
+      const navHome = document.getElementById('nav-home');
+      const navRecap = document.getElementById('nav-recap');
+      const footerSwitchBtn = document.getElementById('footer-switch-btn');
+
+      function showRoute(route, scrollToTarget) {
+        const isRecap = route === 'recap-2026';
+        pageHome.classList.toggle('active', !isRecap);
+        pageRecap.classList.toggle('active', isRecap);
+        navHome.classList.toggle('active', !isRecap);
+        navRecap.classList.toggle('active', isRecap);
+        document.body.classList.toggle('page-recap', isRecap);
+        document.body.classList.toggle('page-home', !isRecap);
+        footerSwitchBtn.textContent = isRecap ? '← Back to Wonderland' : 'Visit 2026 Recap →';
+
+        if (window.location.hash !== '#' + route) {
+          history.pushState(null, '', '#' + route);
+        }
+
+        if (scrollToTarget) {
+          setTimeout(function () {
+            const target = document.getElementById(scrollToTarget);
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+          }, 80);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+        updateReadingProgress();
+      }
+
+      function syncRouteFromHash() {
+        const hash = window.location.hash.replace('#', '');
+        showRoute(hash === 'recap-2026' ? 'recap-2026' : 'home');
+      }
+
+      window.addEventListener('hashchange', syncRouteFromHash);
+      navHome.addEventListener('click', function () { showRoute('home'); });
+      navRecap.addEventListener('click', function () { showRoute('recap-2026'); });
+      footerSwitchBtn.addEventListener('click', function () {
+        showRoute(document.body.classList.contains('page-recap') ? 'home' : 'recap-2026');
+      });
+      document.querySelectorAll('[data-go]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showRoute(btn.getAttribute('data-go'));
+        });
+      });
+      document.getElementById('recap-to-lanterns-btn').addEventListener('click', function () {
+        showRoute('home', 'wish-lanterns');
+      });
+
+      /* Reading Progress Bar on #recap-2026 */
+      const progressFill = document.getElementById('reading-progress-fill');
+      function updateReadingProgress() {
+        if (!document.body.classList.contains('page-recap')) return;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        progressFill.style.width = pct.toFixed(1) + '%';
+      }
+      window.addEventListener('scroll', updateReadingProgress, { passive: true });
+
+      /* -----------------------------------------
+         2. Render 2026 Recap Content Dynamically
+         ----------------------------------------- */
+      const jumpStrip = document.getElementById('chapter-jump-strip');
+      RECAP_2026.forEach(function (ch) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'jump-chip';
+        b.textContent = ch.jumpLabel;
+        b.addEventListener('click', function () {
+          const el = document.getElementById(ch.id);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+        jumpStrip.appendChild(b);
+      });
+
+      const statsGrid = document.getElementById('recap-stats-grid');
+      RECAP_2026_STATS.forEach(function (s) {
+        const card = document.createElement('div');
+        card.className = 'glass-card stat-card';
+        card.innerHTML =
+          '<div class="stat-val">' + s.value + '</div>' +
+          '<div class="stat-label">' + s.label + '</div>' +
+          '<div class="stat-hint">' + s.hint + '</div>';
+        statsGrid.appendChild(card);
+      });
+
+      const RECAP_PHOTOS = [];
+      const timelineWrap = document.getElementById('recap-timeline');
+      RECAP_2026.forEach(function (ch, idx) {
+        const isPair = ch.photos.length > 1;
+        let photoMarkup = '';
+
+        if (isPair) {
+          photoMarkup = '<div class="tl-polaroid-pair">';
+          ch.photos.forEach(function (ph) {
+            const pIdx = RECAP_PHOTOS.length;
+            RECAP_PHOTOS.push({ ch: ch, photoKey: ph.key, stamp: ph.stamp });
+            photoMarkup +=
+              '<div class="tl-polaroid" style="--tilt: ' + (ph.tilt || '0deg') + ';">' +
+                '<span class="tl-tape" aria-hidden="true"></span>' +
+                '<div class="photo-slot is-missing" data-slot="' + ph.key + '" data-recap-idx="' + pIdx + '"></div>' +
+                '<div class="tl-pol-stamp">' + ph.stamp + '</div>' +
+              '</div>';
+          });
+          photoMarkup += '</div>';
+        } else {
+          const ph = ch.photos[0];
+          const pIdx = RECAP_PHOTOS.length;
+          RECAP_PHOTOS.push({ ch: ch, photoKey: ph.key, stamp: ph.stamp });
+          photoMarkup =
+            '<div class="tl-polaroid" style="--tilt: ' + ch.tilt + ';">' +
+              '<span class="tl-tape" aria-hidden="true"></span>' +
+              '<div class="photo-slot is-missing" data-slot="' + ph.key + '" data-recap-idx="' + pIdx + '"></div>' +
+              '<div class="tl-pol-stamp">' + ph.stamp + '</div>' +
+            '</div>';
+        }
+
+        const item = document.createElement('article');
+        item.className = 'timeline-item' + (idx % 2 === 1 ? ' flip' : '');
+        item.id = ch.id;
+        item.innerHTML =
+          '<span class="timeline-node" aria-hidden="true"></span>' +
+          '<div class="timeline-grid">' +
+            '<div class="tl-photo-col">' + photoMarkup + '</div>' +
+            '<div class="tl-story-col">' +
+              '<div class="tl-story-meta">' +
+                '<span class="tl-tag">' + ch.dateLabel + '</span>' +
+                '<span class="tl-tag">' + ch.locationTag + '</span>' +
+              '</div>' +
+              '<h3>' + ch.title + '</h3>' +
+              '<p class="tl-caption">' + ch.caption + '</p>' +
+              '<button type="button" class="tl-note-toggle" aria-expanded="false">Read side note</button>' +
+              '<div class="tl-note-drawer"><div class="tl-note-inner">' + ch.note + '</div></div>' +
+            '</div>' +
+          '</div>';
+
+        const toggleBtn = item.querySelector('.tl-note-toggle');
+        const drawer = item.querySelector('.tl-note-drawer');
+        toggleBtn.addEventListener('click', function () {
+          const open = drawer.classList.toggle('open');
+          toggleBtn.setAttribute('aria-expanded', String(open));
+          toggleBtn.textContent = open ? 'Hide side note' : 'Read side note';
+        });
+
+        timelineWrap.appendChild(item);
+      });
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14 });
+        document.querySelectorAll('.timeline-item').forEach(function (el) { observer.observe(el); });
+      } else {
+        document.querySelectorAll('.timeline-item').forEach(function (el) { el.classList.add('in-view'); });
+      }
+
+      const favGrid = document.getElementById('recap-favorites-grid');
+      RECAP_2026_FAVORITES.forEach(function (f) {
+        const card = document.createElement('div');
+        card.className = 'glass-card fav-card';
+        card.innerHTML =
+          '<div class="fav-icon" aria-hidden="true">' + f.icon + '</div>' +
+          '<div>' +
+            '<div class="fav-cat">' + f.category + '</div>' +
+            '<h4>' + f.title + '</h4>' +
+            '<p>' + f.detail + '</p>' +
+          '</div>';
+        favGrid.appendChild(card);
+      });
+
+      /* -----------------------------------------
+         3. Photo Slots, Graceful Fallbacks & Lightbox
+         ----------------------------------------- */
+      const lightbox = document.getElementById('lightbox');
+      const lbMediaWrap = document.getElementById('lb-media-wrap');
+      const lbMeta = document.getElementById('lb-meta');
+      const lbCap = document.getElementById('lb-cap');
+      const lbSub = document.getElementById('lb-sub');
+      let currentRecapIdx = null;
+
+      function openRecapLightbox(idx) {
+        currentRecapIdx = idx;
+        const entry = RECAP_PHOTOS[idx];
+        const ch = entry.ch;
+        const cfg = PHOTO_CONFIG[entry.photoKey];
+        lbMeta.textContent = 'Chapter ' + ch.chapter + ' • ' + ch.dateLabel + ' • ' + entry.stamp;
+        lbCap.textContent = ch.title;
+        lbSub.textContent = ch.caption;
+
+        const testImg = new Image();
+        testImg.onload = function () {
+          if (currentRecapIdx !== idx) return;
+          lbMediaWrap.innerHTML = '<img class="lightbox-media" src="' + cfg.src + '" alt="' + cfg.alt + '" />';
+        };
+        testImg.onerror = function () {
+          if (currentRecapIdx !== idx) return;
+          lbMediaWrap.innerHTML =
+            '<div class="lightbox-placeholder">' +
+              CAMERA_SVG +
+              '<div class="ph-title">' + cfg.label + '</div>' +
+              '<div class="ph-badge">' + cfg.src + '</div>' +
+              '<div class="ph-tip">' + cfg.hint + '</div>' +
+            '</div>';
+        };
+        testImg.src = cfg.src;
+        lightbox.classList.add('open');
+      }
+
+      document.getElementById('lb-prev').addEventListener('click', function () {
+        if (currentRecapIdx !== null) openRecapLightbox((currentRecapIdx + RECAP_PHOTOS.length - 1) % RECAP_PHOTOS.length);
+      });
+      document.getElementById('lb-next').addEventListener('click', function () {
+        if (currentRecapIdx !== null) openRecapLightbox((currentRecapIdx + 1) % RECAP_PHOTOS.length);
+      });
+      document.getElementById('lb-close').addEventListener('click', function () {
+        lightbox.classList.remove('open');
+      });
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) lightbox.classList.remove('open');
+      });
+      window.addEventListener('keydown', function (e) {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') lightbox.classList.remove('open');
+        if (e.key === 'ArrowLeft' && currentRecapIdx !== null) openRecapLightbox((currentRecapIdx + RECAP_PHOTOS.length - 1) % RECAP_PHOTOS.length);
+        if (e.key === 'ArrowRight' && currentRecapIdx !== null) openRecapLightbox((currentRecapIdx + 1) % RECAP_PHOTOS.length);
+      });
+
+      function populatePhotoSlots() {
+        document.querySelectorAll('.photo-slot[data-slot]').forEach(function (slotEl) {
+          const key = slotEl.getAttribute('data-slot');
+          const cfg = PHOTO_CONFIG[key];
+          if (!cfg) return;
+
+          slotEl.innerHTML =
+            '<div class="photo-placeholder">' +
+              CAMERA_SVG +
+              '<div class="ph-title">' + cfg.label + '</div>' +
+              '<div class="ph-badge">' + cfg.src + '</div>' +
+              '<div class="ph-tip">' + cfg.hint + '</div>' +
+            '</div>' +
+            '<img src="' + cfg.src + '" alt="' + cfg.alt + '" loading="lazy" />';
+
+          const img = slotEl.querySelector('img');
+          img.addEventListener('load', function () { slotEl.classList.remove('is-missing'); });
+          img.addEventListener('error', function () { slotEl.classList.add('is-missing'); });
+
+          const recapIdx = slotEl.getAttribute('data-recap-idx');
+          if (recapIdx !== null) {
+            slotEl.addEventListener('click', function () {
+              openRecapLightbox(Number(recapIdx));
+            });
+          }
+        });
+      }
+      populatePhotoSlots();
+
+      /* -----------------------------------------
+         4. Web Audio Music Box & Gentle SFX
+         ----------------------------------------- */
+      const musicBtn = document.getElementById('music-btn');
+      const musicLabel = document.getElementById('music-label');
+      let audioCtx = null;
+      let masterGain = null;
+      let isPlaying = false;
+      let noteIdx = 0;
+      let noteTimer = null;
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return false;
+          audioCtx = new AC();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = 0.18;
+          masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        return true;
+      }
+
+      function playChime(freq, dur, vol) {
+        if (!ensureAudio()) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(vol || 0.32, now + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.45);
+        osc.connect(g);
+        g.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + dur + 0.5);
+      }
+
+      const melody = [
+        [293.66, 0.35], [392.00, 0.35], [392.00, 0.2], [440.00, 0.2], [392.00, 0.2], [369.99, 0.2],
+        [329.63, 0.35], [329.63, 0.35], [329.63, 0.35], [440.00, 0.35], [440.00, 0.2], [493.88, 0.2],
+        [440.00, 0.2], [392.00, 0.2], [369.99, 0.35], [293.66, 0.35], [293.66, 0.35], [493.88, 0.35],
+        [493.88, 0.2], [523.25, 0.2], [493.88, 0.2], [440.00, 0.2], [392.00, 0.35], [329.63, 0.35]
+      ];
+
+      function nextNote() {
+        if (!isPlaying) return;
+        const [f, d] = melody[noteIdx % melody.length];
+        playChime(f, d, 0.38);
+        noteIdx++;
+        noteTimer = setTimeout(nextNote, d * 1000 + 85);
+      }
+
+      musicBtn.addEventListener('click', function () {
+        if (!ensureAudio()) return;
+        isPlaying = !isPlaying;
+        musicBtn.classList.toggle('playing', isPlaying);
+        musicBtn.setAttribute('aria-pressed', String(isPlaying));
+        musicLabel.textContent = isPlaying ? 'Mute' : 'Music Box';
+        if (isPlaying) nextNote();
+        else if (noteTimer) clearTimeout(noteTimer);
+      });
+
+      /* -----------------------------------------
+         5. Fairy-Light Garland
+         ----------------------------------------- */
+      const garland = document.getElementById('fairy-garland');
+      const bulbPalette = [
+        { color: '#f5d89b', glow: 'rgba(245,216,155,0.72)' },
+        { color: '#e8c07d', glow: 'rgba(232,192,125,0.7)' },
+        { color: '#e89ca8', glow: 'rgba(232,156,168,0.62)' }
+      ];
+      const bCount = window.innerWidth < 600 ? 12 : 18;
+      for (let i = 0; i < bCount; i++) {
+        const wrap = document.createElement('div');
+        wrap.className = 'bulb-wrap';
+        wrap.style.setProperty('--drop', (Math.sin((i / bCount) * Math.PI * 4) * 5 + 9).toFixed(1) + 'px');
+        const cap = document.createElement('div');
+        cap.className = 'bulb-cap';
+        const bulb = document.createElement('div');
+        bulb.className = 'bulb';
+        const c = bulbPalette[i % bulbPalette.length];
+        bulb.style.setProperty('--bulb-color', c.color);
+        bulb.style.setProperty('--bulb-glow', c.glow);
+        bulb.style.setProperty('--dur', (2.3 + Math.random() * 1.8).toFixed(2) + 's');
+        bulb.style.setProperty('--delay', (Math.random() * 2).toFixed(2) + 's');
+        wrap.appendChild(cap);
+        wrap.appendChild(bulb);
+        garland.appendChild(wrap);
+      }
+
+      /* -----------------------------------------
+         6. Snowfall, Sparkles & Wish Lanterns Canvas
+         ----------------------------------------- */
+      const canvas = document.getElementById('wonderland-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let pointerX = width / 2;
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      const flakes = [];
+      for (let i = 0; i < 68; i++) {
+        flakes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2.3 + 0.8,
+          vy: Math.random() * 0.6 + 0.28,
+          drift: (Math.random() - 0.5) * 0.3,
+          alpha: Math.random() * 0.45 + 0.22
+        });
+      }
+      const sparkles = [];
+      const lanterns = [];
+
+      function addSparkles(x, y, n) {
+        for (let i = 0; i < n; i++) {
+          sparkles.push({
+            x: x, y: y,
+            vx: (Math.random() - 0.5) * 2.2,
+            vy: (Math.random() - 0.8) * 2.2,
+            r: Math.random() * 2.2 + 0.9,
+            life: 1
+          });
+        }
+      }
+
+      window.addEventListener('mousemove', function (e) { pointerX = e.clientX; });
+      window.addEventListener('click', function (e) { addSparkles(e.clientX, e.clientY, 7); });
+
+      function launchLantern() {
+        lanterns.push({
+          x: width * (0.22 + Math.random() * 0.56),
+          y: height - 30,
+          vy: 0.95 + Math.random() * 0.45,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 1
+        });
+      }
+
+      function tickCanvas() {
+        ctx.clearRect(0, 0, width, height);
+        const breeze = ((pointerX / width) - 0.5) * 0.55;
+        flakes.forEach(function (f) {
+          f.y += f.vy;
+          f.x += f.drift + breeze + Math.sin(f.y * 0.012) * 0.18;
+          if (f.y > height + 6) { f.y = -6; f.x = Math.random() * width; }
+          if (f.x > width + 6) f.x = -6;
+          if (f.x < -6) f.x = width + 6;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(247, 239, 224, ' + f.alpha + ')';
+          ctx.fill();
+        });
+        for (let i = sparkles.length - 1; i >= 0; i--) {
+          const s = sparkles[i];
+          s.x += s.vx; s.y += s.vy; s.life -= 0.03;
+          if (s.life <= 0) { sparkles.splice(i, 1); continue; }
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r * s.life, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(245, 216, 155, ' + s.life + ')';
+          ctx.fill();
+        }
+        for (let i = lanterns.length - 1; i >= 0; i--) {
+          const l = lanterns[i];
+          l.y -= l.vy;
+          l.x += Math.sin(l.y * 0.02 + l.phase) * 0.5;
+          if (l.y < -60) { lanterns.splice(i, 1); continue; }
+          if (l.y < 140) l.alpha = Math.max(0, l.y / 140);
+          ctx.save();
+          ctx.translate(l.x, l.y);
+          ctx.globalAlpha = l.alpha;
+          const glow = ctx.createRadialGradient(0, 0, 3, 0, 0, 36);
+          glow.addColorStop(0, 'rgba(245,216,155,0.65)');
+          glow.addColorStop(1, 'rgba(212,160,84,0)');
+          ctx.fillStyle = glow;
+          ctx.beginPath(); ctx.arc(0, 0, 36, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#ffd07d';
+          ctx.strokeStyle = '#c87e2b';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.roundRect(-11, -15, 22, 26, 6); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#fff9d6';
+          ctx.beginPath(); ctx.arc(0, 1, 3.5, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+        requestAnimationFrame(tickCanvas);
+      }
+      tickCanvas();
+
+      /* -----------------------------------------
+         7. Snow Globe Physics & Shake Controls
+         ----------------------------------------- */
+      const globeCanvas = document.getElementById('globe-canvas');
+      const gCtx = globeCanvas.getContext('2d');
+      const globeStage = document.getElementById('globe-stage');
+      let globeBoost = 0;
+      const gFlakes = [];
+      for (let i = 0; i < 44; i++) {
+        gFlakes.push({ x: Math.random() * 248, y: Math.random() * 248, r: Math.random() * 2.2 + 0.8, vy: Math.random() * 0.6 + 0.25, vx: (Math.random() - 0.5) * 0.4 });
+      }
+      function tickGlobe() {
+        gCtx.clearRect(0, 0, 248, 248);
+        const speed = 1 + globeBoost * 4.2;
+        if (globeBoost > 0) globeBoost = Math.max(0, globeBoost - 0.012);
+        gFlakes.forEach(function (f) {
+          f.y += f.vy * speed; f.x += f.vx * speed + Math.sin(f.y * 0.04) * 0.35;
+          if (f.y > 240) { f.y = 8; f.x = Math.random() * 248; }
+          if (f.x > 248) f.x = 0; if (f.x < 0) f.x = 248;
+          gCtx.beginPath(); gCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          gCtx.fillStyle = globeBoost > 0.2 ? 'rgba(255,246,220,0.95)' : 'rgba(255,255,255,0.72)';
+          gCtx.fill();
+        });
+        requestAnimationFrame(tickGlobe);
+      }
+      tickGlobe();
+
+      function shakeGlobe() {
+        globeBoost = 1;
+        globeStage.classList.remove('shaking');
+        void globeStage.offsetWidth;
+        globeStage.classList.add('shaking');
+        playChime(880, 0.22, 0.18);
+      }
+      document.getElementById('shake-globe-btn').addEventListener('click', shakeGlobe);
+      globeStage.addEventListener('click', shakeGlobe);
+
+      /* -----------------------------------------
+         8. Cozy Evening Table Interactions
+         ----------------------------------------- */
+      // Candle toggle
+      document.getElementById('candle-btn').addEventListener('click', function () {
+        const lit = document.body.classList.toggle('candle-lit');
+        document.getElementById('candle-card').classList.toggle('lit', lit);
+        document.getElementById('candle-status-text').textContent = lit
+          ? 'Warm amber candlelight is glowing softly across the page.'
+          : 'Tap to bathe the room in soft candlelit amber glow.';
+        playChime(587.33, 0.25, 0.18);
+      });
+
+      // Butter-Cookie Tin
+      const tinCard = document.getElementById('tin-card');
+      const cookieNote = document.getElementById('cookie-note');
+      const cookieMessages = [
+        'Crunch! Crisp golden butter star; warm, sweet, and zero chocolate required.',
+        'Saved the prettiest star-shaped cookie just for you.',
+        'Best enjoyed slowly beside a steaming mug of hot chocolate.'
+      ];
+      document.getElementById('tin-lid-click').addEventListener('click', function () {
+        tinCard.classList.add('tin-opened');
+        cookieNote.textContent = 'Tin is open! Tap any golden butter cookie inside.';
+        playChime(659.25, 0.2, 0.18);
+      });
+      document.querySelectorAll('.cookie-item').forEach(function (c, i) {
+        c.addEventListener('click', function () {
+          c.classList.add('eaten');
+          cookieNote.textContent = cookieMessages[i % cookieMessages.length];
+          playChime(783.99, 0.18, 0.16);
+        });
+      });
+      document.getElementById('refill-cookies-btn').addEventListener('click', function () {
+        tinCard.classList.add('tin-opened');
+        document.querySelectorAll('.cookie-item').forEach(function (c) { c.classList.remove('eaten'); });
+        cookieNote.textContent = 'Fresh batch of warm golden butter stars refilled!';
+        playChime(880, 0.2, 0.16);
+      });
+
+      // Hot Chocolate Mug interactive toppings
+      const cocoaSvg = document.getElementById('cocoa-svg');
+      const cocoaNote = document.getElementById('cocoa-note');
+      const layerMM = document.getElementById('layer-marshmallows');
+      const layerCream = document.getElementById('layer-cream');
+      const layerCin = document.getElementById('layer-cinnamon');
+
+      document.getElementById('btn-mm').addEventListener('click', function () {
+        const on = this.classList.toggle('active');
+        layerMM.style.display = on ? 'block' : 'none';
+        cocoaNote.textContent = on ? 'Toasted mini marshmallows bobbing gently on top.' : 'Marshmallows tucked away.';
+        playChime(740, 0.15, 0.14);
+      });
+      document.getElementById('btn-cream').addEventListener('click', function () {
+        const on = this.classList.toggle('active');
+        layerCream.style.display = on ? 'block' : 'none';
+        cocoaNote.textContent = on ? 'A fluffy swirl of whipped cream added!' : 'Whipped cream cleared.';
+        playChime(698.46, 0.16, 0.14);
+      });
+      document.getElementById('btn-cinnamon').addEventListener('click', function () {
+        const on = this.classList.toggle('active');
+        layerCin.style.display = on ? 'block' : 'none';
+        cocoaNote.textContent = on ? 'Warm cinnamon stick & a light dusting of cocoa.' : 'Cinnamon stick removed.';
+        playChime(880, 0.18, 0.14);
+      });
+      document.getElementById('btn-stir').addEventListener('click', function () {
+        cocoaSvg.classList.remove('cocoa-stirring');
+        void cocoaSvg.offsetWidth;
+        cocoaSvg.classList.add('cocoa-stirring');
+        cocoaNote.textContent = 'Swirling gently… ready for the coziest sip.';
+        playChime(1046.5, 0.12, 0.16);
+      });
+      document.getElementById('btn-cocoa-reset').addEventListener('click', function () {
+        ['btn-mm', 'btn-cream', 'btn-cinnamon'].forEach(function (id) {
+          document.getElementById(id).classList.remove('active');
+        });
+        layerMM.style.display = 'none';
+        layerCream.style.display = 'none';
+        layerCin.style.display = 'none';
+        cocoaNote.textContent = 'Velvety dark hot chocolate—perfect paired with a warm butter star.';
+      });
+
+      /* -----------------------------------------
+         9. Interactive Ornament Tree & Star Topper
+         ----------------------------------------- */
+      const treeStar = document.getElementById('tree-star');
+      const lightStarBtn = document.getElementById('light-star-btn');
+      function toggleStar() {
+        const lit = treeStar.classList.toggle('star-lit');
+        lightStarBtn.textContent = lit ? 'Star Topper Glowing ★' : 'Light the Star Topper';
+        document.getElementById('orn-kicker').textContent = lit ? 'Golden Star' : 'Pick an ornament';
+        document.getElementById('orn-text').textContent = lit
+          ? 'May your 2027 shine bright with peace, laughter, and warm light.'
+          : 'Each glowing bauble holds a quiet holiday wish or little compliment just for you.';
+        playChime(1046.5, 0.35, 0.18);
+      }
+      treeStar.addEventListener('click', toggleStar);
+      lightStarBtn.addEventListener('click', toggleStar);
+
+      const ornNotes = [
+        ['Warmth', 'May your winter days feel slow, cozy, and full of gentle light.'],
+        ['That Smile', 'You have a way of making ordinary evenings feel like the best part of the week.'],
+        ['Adventure', 'Here is to misty hills, scenic roads, and plenty more spontaneous detours.'],
+        ['Treats', 'Wishing you crisp butter stars, rich hot chocolate, and happy songs on repeat.'],
+        ['Magic', 'Never lose that effortless spark that brightens every room you walk into.'],
+        ['Calm', 'May quiet mornings and soft playlists always find you when you need them.'],
+        ['Laughter', 'More inside jokes, louder laughs, and stories worth retelling.'],
+        ['2027', 'May the coming year bring bright horizons and every wish you hold.']
+      ];
+      document.querySelectorAll('.tree-ornament').forEach(function (orb) {
+        orb.addEventListener('click', function () {
+          orb.classList.toggle('lit-orn');
+          const item = ornNotes[Number(orb.getAttribute('data-orn'))];
+          document.getElementById('orn-kicker').textContent = item[0];
+          document.getElementById('orn-text').textContent = item[1];
+          playChime(987.77, 0.2, 0.16);
+        });
+      });
+
+      /* -----------------------------------------
+         10. Wax-Sealed Letter & Mini-Notes
+         ----------------------------------------- */
+      document.getElementById('wax-seal-btn').addEventListener('click', function () {
+        document.getElementById('envelope-shell').classList.add('unsealed');
+        playChime(523.25, 0.3, 0.2);
+      });
+
+      document.querySelectorAll('.mini-note-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          if (card.classList.contains('revealed')) return;
+          card.classList.add('revealed');
+          card.querySelector('.mini-note-content').textContent = card.getAttribute('data-mini-note');
+          playChime(783.99, 0.2, 0.14);
+        });
+      });
+
+      /* -----------------------------------------
+         11. Wish Lanterns
+         ----------------------------------------- */
+      const wishInput = document.getElementById('wish-input');
+      const wishStatus = document.getElementById('wish-status');
+      const wishChips = document.getElementById('wish-chips');
+
+      document.querySelectorAll('[data-preset-wish]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          wishInput.value = btn.getAttribute('data-preset-wish');
+          wishInput.focus();
+        });
+      });
+
+      document.getElementById('wish-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const val = wishInput.value.trim();
+        if (!val) {
+          wishStatus.textContent = 'Write a little wish or tap a preset first.';
+          return;
+        }
+        launchLantern();
+        playChime(659.25, 0.35, 0.2);
+        const span = document.createElement('span');
+        span.className = 'wish-chip';
+        span.textContent = val;
+        wishChips.prepend(span);
+        wishInput.value = '';
+        wishStatus.textContent = 'Your golden lantern is drifting up into the starry sky.';
+      });
+
+      // Initialize route from URL hash
+      syncRouteFromHash();
+    })();
+  </script>
+</body>
+</html>
